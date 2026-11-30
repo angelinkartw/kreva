@@ -30,7 +30,7 @@ class LoginRequest extends FormRequest
         return [
             'username' => ['required_without:email', 'nullable', 'string'],
             'email' => ['required_without:username', 'nullable', 'string'],
-            'account_type' => ['nullable', 'in:seller,buyer,employee'],
+            'account_type' => ['nullable', 'in:seller,buyer,employee,admin'],
             'password' => ['required', 'string'],
         ];
     }
@@ -49,11 +49,11 @@ class LoginRequest extends FormRequest
 
         $credentials = [
             $identifierColumn => $identifier,
-            'password' => $this->password,
+            'password' => $this->input('password'),
         ];
 
-        if ($this->input('account_type') === 'employee') {
-            $credentials['role'] = 'employee';
+        if ($this->input('account_type') === 'employee' || $this->input('account_type') === 'admin') {
+            $credentials['role'] = $this->input('account_type');
         } elseif ($this->filled('account_type')) {
             $credentials['account_type'] = $this->input('account_type');
         }

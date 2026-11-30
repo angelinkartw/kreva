@@ -7,7 +7,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use RuntimeException;
 
 class ProfileController extends Controller
 {
@@ -35,6 +37,28 @@ class ProfileController extends Controller
         $request->user()->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
+    }
+
+    public function updatePhoto(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'photo' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ]);
+        $user = $request->user();
+        $path = $validated['photo']->store('profile-photos/'.$user->getAuthIdentifier(), 'public');
+
+        if (! is_string($path) || $path === '') {
+            throw new RuntimeException('Foto profil gagal disimpan.');
+        }
+
+        $previousPath = $user->profile_photo_path;
+        $user->forceFill(['profile_photo_path' => $path])->save();
+
+        if ($previousPath) {
+            Storage::disk('public')->delete($previousPath);
+        }
+
+        return Redirect::route('profile.edit')->with('status', 'profile-photo-updated');
     }
 
     /**

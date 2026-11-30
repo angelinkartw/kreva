@@ -119,6 +119,7 @@
                         <option value="buyer" {{ old('account_type', request('account_type', 'buyer')) === 'buyer' ? 'selected' : '' }}>Pembeli</option>
                         <option value="seller" {{ old('account_type', request('account_type')) === 'seller' ? 'selected' : '' }}>Penjual</option>
                         <option value="employee" {{ old('account_type', request('account_type')) === 'employee' ? 'selected' : '' }}>Karyawan</option>
+                        <option value="admin" {{ old('account_type', request('account_type')) === 'admin' ? 'selected' : '' }}>Admin</option>
                     </select>
                     @error('account_type') <span class="field-error">{{ $message }}</span> @enderror
                 </div>

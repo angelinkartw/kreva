@@ -252,8 +252,6 @@ class ProductController extends Controller
                 'waktu' => now()->toDateTimeString(),
             ]);
 
-            dd($response->status(), $response->body());
-
             if ($response->failed()) {
                 Log::warning('Webhook n8n returned an unsuccessful response.', [
                     'status' => $response->status(),

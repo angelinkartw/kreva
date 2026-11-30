@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -31,6 +33,22 @@ test('profile information can be updated', function () {
     $this->assertSame('Test User', $user->name);
     $this->assertSame('test@example.com', $user->email);
     $this->assertNull($user->email_verified_at);
+});
+
+test('user can upload a profile photo', function () {
+    Storage::fake('public');
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->post(route('profile.photo.update'), [
+            'photo' => UploadedFile::fake()->image('profile.png'),
+        ])
+        ->assertRedirect('/profile')
+        ->assertSessionHas('status', 'profile-photo-updated');
+
+    $photoPath = $user->refresh()->profile_photo_path;
+    $this->assertNotEmpty($photoPath);
+    Storage::disk('public')->assertExists($photoPath);
 });
 
 test('email verification status is unchanged when the email address is unchanged', function () {

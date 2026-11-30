@@ -12,4 +12,16 @@ return [
     'otp_max_attempts' => 5,
     'refresh_ttl_days' => 30,
     'max_variants_per_product' => 50,
+    'admin_accounts' => [
+        [
+            'name' => env('KREVA_ADMIN_1_NAME'),
+            'email' => env('KREVA_ADMIN_1_EMAIL'),
+            'password' => env('KREVA_ADMIN_1_PASSWORD'),
+        ],
+        [
+            'name' => env('KREVA_ADMIN_2_NAME'),
+            'email' => env('KREVA_ADMIN_2_EMAIL'),
+            'password' => env('KREVA_ADMIN_2_PASSWORD'),
+        ],
+    ],
 ];

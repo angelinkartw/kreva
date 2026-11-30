@@ -13,12 +13,14 @@
 <body class="min-h-screen bg-[#fbf9f4] text-stone-800">
     <header class="border-b border-stone-200 bg-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-            <a href="{{ auth()->check() && auth()->user()->account_type === 'seller' ? route('seller.dashboard') : route('marketplace.index') }}" class="flex shrink-0 items-center">
+            <a href="{{ auth()->check() && auth()->user()->role === \App\Enums\Role::Admin->value ? route('admin.dashboard') : (auth()->check() && auth()->user()->account_type === 'seller' ? route('seller.dashboard') : route('marketplace.index')) }}" class="flex shrink-0 items-center">
                 <img src="{{ asset('images/kreva_logo.svg') }}" alt="KREVA" class="h-8 w-auto">
             </a>
             <nav class="flex flex-wrap items-center gap-3 text-sm font-medium sm:gap-5">
                 @auth
-                    @if (auth()->user()->account_type === 'buyer')
+                    @if (auth()->user()->role === \App\Enums\Role::Admin->value)
+                        <a href="{{ route('admin.dashboard') }}" class="text-stone-700 transition hover:text-[#26402e]">Dashboard Admin</a>
+                    @elseif (auth()->user()->account_type === 'buyer')
                         <a href="{{ route('marketplace.index') }}" class="text-stone-700 transition hover:text-[#26402e]">Katalog UMKM</a>
                         <a href="{{ route('cart.index') }}" class="text-stone-700 transition hover:text-[#26402e]">Keranjang ({{ auth()->user()->cart?->items()->sum('qty') ?? 0 }})</a>
                         <a href="{{ route('buyer.chats.index') }}" class="text-stone-700 transition hover:text-[#26402e]">Pesan</a>

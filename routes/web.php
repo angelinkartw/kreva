@@ -3,6 +3,7 @@
 use App\Http\Controllers\Buyer\AiProductChatController;
 use App\Http\Controllers\Buyer\BuyerProductChatController;
 use App\Http\Controllers\BuyerCommerceController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FakePaymentController;
 use App\Http\Controllers\ProductController;
@@ -39,6 +40,13 @@ Route::get('/', function () {
 
 Route::get('/marketplace', [ProductController::class, 'index'])->name('marketplace.index');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
+
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/users/{userId}', [AdminDashboardController::class, 'showUser'])->name('users.show');
+    Route::get('/products/{productId}', [AdminDashboardController::class, 'showProduct'])->name('products.show');
+    Route::delete('/products/{productId}', [AdminDashboardController::class, 'destroyProduct'])->name('products.destroy');
+});
 
 Route::middleware(['auth', 'account.type:buyer'])->group(function () {
     Route::get('/cart', [BuyerCommerceController::class, 'index'])->name('cart.index');
@@ -115,6 +123,7 @@ Route::middleware(['auth', 'account.type:seller', 'verified'])->group(function (
 Route::middleware(['auth', 'non.employee'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::post('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 

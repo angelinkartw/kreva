@@ -30,6 +30,7 @@ KREVA menyediakan katalog produk UMKM dan pengelolaan produk untuk penjual.
 - Penjual dapat mengelola produk sendiri di `/seller/products`; produk yang tersedia otomatis tampil di beranda dan katalog.
 - Dari halaman detail setiap produk, pembeli dapat bertanya kepada asisten AI berdasarkan informasi produk tersebut atau mengirim pesan langsung ke penjual. Atur `OPENAI_API_KEY` dan (opsional) `OPENAI_MODEL` di `.env`. Informasi produk dan isi percakapan AI dikirim ke OpenAI; jangan masukkan informasi rahasia ke data produk atau chat.
 - Atur koneksi database melalui variabel `DB_*` di `.env`, lalu jalankan `php artisan migrate` untuk membuat skema akun dan produk. Di Railway, hubungkan host dan kredensial MySQL internal ke variabel `MYSQLHOST`, `MYSQLPORT`, `MYSQLDATABASE`, `MYSQLUSER`, dan `MYSQLPASSWORD` pada layanan aplikasi; konfigurasi memprioritaskan variabel ini jika tersedia.
+- Untuk menyiapkan dua akun admin, isi `KREVA_ADMIN_1_NAME`, `KREVA_ADMIN_1_EMAIL`, `KREVA_ADMIN_1_PASSWORD`, dan variabel `_2_` pasangannya di `.env` dengan username/email unik dan password minimal 12 karakter. Jalankan `php artisan db:seed --class=AdminAccountSeeder`; login melalui pilihan **Admin** di `/login`. Password tidak disimpan di source code.
 
 ## Learning Laravel
 

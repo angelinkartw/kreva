@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Database\QueryException;
@@ -41,6 +42,7 @@ class AuthenticatedSessionController extends Controller
         $request->session()->regenerate();
 
         $home = match (true) {
+            $request->user()->role === Role::Admin->value => route('admin.dashboard', absolute: false),
             $request->user()->role === 'employee' => route('dashboard.asesmen', absolute: false),
             $request->user()->account_type === 'buyer' => route('buyer.dashboard', absolute: false),
             default => route('seller.dashboard', absolute: false),
